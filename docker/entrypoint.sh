@@ -258,6 +258,9 @@ setup_ssh() {
 setup_ssh_known_hosts() {
     local ssh_dir="$1"
     local known_hosts="$ssh_dir/known_hosts"
+    local ssh_config="/etc/ssh/ssh_config.d/frankenstack-known-hosts.conf"
+
+    rm -f "$ssh_config"
 
     # Prefer mounted known_hosts
     if [ -f "/run/secrets/ssh_known_hosts" ]; then
@@ -267,14 +270,20 @@ setup_ssh_known_hosts() {
         return 0
     fi
 
-    # Fallback: ssh-keyscan for common hosts
+    # Defer host key acceptance to first connection for configured hosts (TOFU)
     if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
-        local IFS=','
-        for host in $SSH_KNOWN_HOSTS; do
-            host=$(echo "$host" | xargs)
-            [ -n "$host" ] && ssh-keyscan -H "$host" >> "$known_hosts" 2>/dev/null
+        local hosts=()
+        local raw_hosts
+        IFS=',' read -ra raw_hosts <<< "$SSH_KNOWN_HOSTS"
+        for host in "${raw_hosts[@]}"; do
+            host=$(printf '%s' "$host" | xargs)
+            [ -n "$host" ] && hosts+=("$host")
         done
-        chmod 644 "$known_hosts"
+
+        if [ "${#hosts[@]}" -gt 0 ]; then
+            printf 'Host %s\n    StrictHostKeyChecking accept-new\n' "${hosts[*]}" > "$ssh_config"
+            chmod 644 "$ssh_config"
+        fi
     fi
 }
 
