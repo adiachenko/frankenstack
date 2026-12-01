@@ -103,7 +103,7 @@ environment:
 
 #### Self-hosted Git (Custom known_hosts)
 
-Using a self-hosted Git server? Mount a `known_hosts` file as a secret and set `SSH_KNOWN_HOSTS=''` to disable `ssh-keyscan`. The entrypoint will use your mounted `known_hosts` and won't rely on TOFU.
+Using a self-hosted Git server? Mount a `known_hosts` file as a secret and set `SSH_KNOWN_HOSTS=''` to disable automatic host key acceptance. The entrypoint will use your mounted `known_hosts` and won't rely on TOFU.
 
 ## NPM Packages
 
