@@ -274,14 +274,20 @@ setup_ssh_known_hosts() {
     if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
         local hosts=()
         local raw_hosts
-        IFS=',' read -ra raw_hosts <<< "$SSH_KNOWN_HOSTS"
+        IFS=',' read -r -d '' -a raw_hosts < <(printf '%s\0' "$SSH_KNOWN_HOSTS")
         for host in "${raw_hosts[@]}"; do
-            host=$(printf '%s' "$host" | xargs)
-            [ -n "$host" ] && hosts+=("$host")
+            host="${host#"${host%%[![:space:]]*}"}"
+            host="${host%"${host##*[![:space:]]}"}"
+            host="${host,,}"
+            if [[ "$host" =~ ^[a-z0-9._:-]+$ ]]; then
+                hosts+=("$host")
+            fi
         done
 
         if [ "${#hosts[@]}" -gt 0 ]; then
-            printf 'Host %s\n    StrictHostKeyChecking accept-new\n' "${hosts[*]}" > "$ssh_config"
+            local joined_hosts
+            joined_hosts=$(IFS=','; printf '%s' "${hosts[*]}")
+            printf 'Match host %s\n    StrictHostKeyChecking accept-new\n' "$joined_hosts" > "$ssh_config"
             chmod 644 "$ssh_config"
         fi
     fi
