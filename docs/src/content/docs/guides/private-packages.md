@@ -103,7 +103,7 @@ environment:
 
 #### Self-hosted Git (Custom known_hosts)
 
-Using a self-hosted Git server? Add its hostname to `SSH_KNOWN_HOSTS`, or mount your own `known_hosts` file as the `ssh_known_hosts` secret to skip automatic host key acceptance (TOFU).
+Using a self-hosted Git server? Include its hostname in `SSH_KNOWN_HOSTS` (comma-separated; replaces the default list), or mount your own `known_hosts` file as the `ssh_known_hosts` secret to skip automatic host key acceptance (TOFU).
 
 ## NPM Packages
 
