@@ -87,7 +87,7 @@ When adding new **opt-in** extensions:
 
 - Opt-in: requires `SSH_AUTH_SOCK` socket or `/run/secrets/ssh_key`
 - Agent forwarding: macOS/Linux only; Windows must use key secret mode
-- Production: mount `ssh_known_hosts` secret instead of relying on ssh-keyscan (TOFU)
+- Production: mount `ssh_known_hosts` secret instead of relying on automatic host key acceptance (TOFU)
 
 ## Quick Verification
 
