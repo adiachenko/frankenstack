@@ -1,5 +1,5 @@
 # check=skip=SecretsUsedInArgOrEnv
-FROM dunglas/frankenphp:1.14.0-php8.5.13-trixie
+FROM dunglas/frankenphp:1.14.3-php8.5.14-trixie
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -32,7 +32,6 @@ RUN install-php-extensions \
     memcached \
     mongodb \
     pcntl \
-    pcov \
     pdo_mysql \
     pdo_pgsql \
     redis \
@@ -43,18 +42,9 @@ RUN install-php-extensions \
 
 # Configure PHP ini and remove auto-generated ini files for opt-in extensions
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && rm -f "$PHP_INI_DIR/conf.d/docker-php-ext-bz2.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-ffi.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-ftp.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-gd.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-imagick.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-intl.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-ldap.ini" \
-             "$PHP_INI_DIR/conf.d/xx-php-ext-memcached.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-mongodb.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-sockets.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-uv.ini" \
-             "$PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini"
+    && for ext in bz2 ffi ftp gd imagick intl ldap memcached mongodb sockets uv xdebug; do \
+        rm -f "$PHP_INI_DIR/conf.d/"*"-${ext}.ini"; \
+    done
 
 # Install Node.js 24 LTS
 ARG NODE_24_VERSION=24.22.3

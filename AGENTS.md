@@ -66,7 +66,7 @@ Minimal Docker image built on FrankenPHP for running Laravel apps mounted at `/o
 
 Opt-in extensions are controlled via `PHP_EXT_<NAME>` environment variables. At runtime, `configure_php_extensions()` in `entrypoint.sh` generates `$PHP_INI_DIR/conf.d/40-extensions.ini` based on these variables.
 
-- **Always-on:** `bcmath`, `exif`, `gmp`, `igbinary`, `lz4`, `opcache`, `pcntl`, `pcov`, `pdo_mysql`, `pdo_pgsql`, `redis`, `zip` (no env var control)
+- **Always-on:** `bcmath`, `exif`, `gmp`, `igbinary`, `lz4`, `opcache`, `pcntl`, `pdo_mysql`, `pdo_pgsql`, `redis`, `zip` (no env var control)
 - **Opt-in:** `bz2`, `ffi`, `ftp`, `gd`, `imagick`, `intl`, `ldap`, `memcached`, `mongodb`, `sockets`, `uv`, `xdebug` (heavy or specialized)
 - **Bulk enable:** `PHP_EXT_ALL=1` enables all opt-in extensions; individual `PHP_EXT_<NAME>=0` can override
 - **Boolean parsing:** Accepts `1`/`on`/`true`/`yes` (enable) and `0`/`off`/`false`/`no` (disable), case-insensitive
@@ -78,7 +78,7 @@ When adding new **always-on** extensions:
 When adding new **opt-in** extensions:
 
 1. Install via `install-php-extensions` in Dockerfile
-2. Add `rm -f` for its auto-generated ini file after install
+2. Add its name to the opt-in ini cleanup loop in Dockerfile
 3. Add `PHP_EXT_<NAME>=` to the `ENV` block
 4. Add extension name to the `opt_in` list in `configure_php_extensions()`
 5. Update docs (`exposed-settings.md`)
