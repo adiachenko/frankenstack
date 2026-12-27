@@ -3,81 +3,248 @@
 
 <div class="modes-section not-content">
   <div class="modes-grid">
-    <article class="mode-card">
-    <div class="mode-header">
-      <span class="mode-icon" aria-hidden="true">
+    <article class="mode-card mode-card--classic">
+      <div class="mode-diagram" aria-hidden="true">
         <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
+          class="lifecycle-svg"
+          viewBox="0 0 300 72"
           fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
-          ></path>
-          <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
-          <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+          <g>
+            <rect
+              x="5"
+              y="21"
+              width="88"
+              height="30"
+              rx="5"
+              class="box-shell"></rect>
+            <path
+              d="M10 21.5H41V50.5H10C7.51472 50.5 5.5 48.4853 5.5 46V26C5.5 23.5147 7.51472 21.5 10 21.5Z"
+              class="box-boot"></path>
+            <line x1="41" y1="21.5" x2="41" y2="50.5" class="box-divider"
+            ></line>
+            <text
+              x="23"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-boot">boot</text
+            >
+            <text
+              x="67"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-req">req 1</text
+            >
+          </g>
+
+          <line x1="100" y1="12" x2="100" y2="60" class="iso-wall"></line>
+
+          <g>
+            <rect
+              x="106"
+              y="21"
+              width="88"
+              height="30"
+              rx="5"
+              class="box-shell"></rect>
+            <path
+              d="M111 21.5H142V50.5H111C108.515 50.5 106.5 48.4853 106.5 46V26C106.5 23.5147 108.515 21.5 111 21.5Z"
+              class="box-boot"></path>
+            <line x1="142" y1="21.5" x2="142" y2="50.5" class="box-divider"
+            ></line>
+            <text
+              x="124"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-boot">boot</text
+            >
+            <text
+              x="168"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-req">req 2</text
+            >
+          </g>
+
+          <line x1="200" y1="12" x2="200" y2="60" class="iso-wall"></line>
+
+          <g>
+            <rect
+              x="207"
+              y="21"
+              width="88"
+              height="30"
+              rx="5"
+              class="box-shell"></rect>
+            <path
+              d="M212 21.5H243V50.5H212C209.515 50.5 207.5 48.4853 207.5 46V26C207.5 23.5147 209.515 21.5 212 21.5Z"
+              class="box-boot"></path>
+            <line x1="243" y1="21.5" x2="243" y2="50.5" class="box-divider"
+            ></line>
+            <text
+              x="225"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-boot">boot</text
+            >
+            <text
+              x="269"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-req">req 3</text
+            >
+          </g>
         </svg>
-      </span>
-      <div class="mode-title-group">
+      </div>
+
+      <div class="mode-body">
+        <span class="mode-kicker">Default</span>
         <h2 class="mode-title">Classic mode</h2>
-        <span class="mode-badge">Default</span>
+        <p class="mode-desc">
+          FPM-style request isolation. PHP boots fresh for each request with no
+          shared memory between them, preserving standard package compatibility.
+        </p>
+
+        <div class="mode-footer">
+          <code class="mode-env"
+            ><span class="env-key">FRANKENPHP_MODE=</span><span class="env-val"
+              >classic</span
+            ></code
+          >
+          <a href="/guides/laravel-quick-start/" class="mode-link">
+            Quick start
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-    </div>
+    </article>
 
-    <p class="mode-desc">
-      FPM-style request isolation. PHP boots fresh for each request with no
-      shared memory between them, preserving standard package compatibility.
-    </p>
-
-      <div class="mode-footer">
-        <code class="mode-env">FRANKENPHP_MODE=classic</code>
-        <a href="/guides/laravel-quick-start/" class="mode-link">
-          Quick start
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-  </article>
-
-  <article class="mode-card mode-card--worker">
-    <div class="mode-header">
-      <span class="mode-icon mode-icon--accent" aria-hidden="true">
+    <article class="mode-card mode-card--worker">
+      <div class="mode-diagram mode-diagram--worker" aria-hidden="true">
         <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
+          class="lifecycle-svg"
+          viewBox="0 0 300 72"
           fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+          <text x="27" y="13" text-anchor="middle" class="svg-kicker-muted"
+            >1×</text
+          >
+          <rect
+            x="5"
+            y="21"
+            width="44"
+            height="30"
+            rx="5"
+            class="box-shell box-boot-once"></rect>
+          <text
+            x="27"
+            y="36"
+            text-anchor="middle"
+            dominant-baseline="central"
+            class="svg-label-boot">boot</text
+          >
+
+          <line x1="49" y1="36" x2="62" y2="36" class="worker-arrow"></line>
+          <path d="M59.5 33L63 36L59.5 39" class="worker-arrow"></path>
+
+          <text x="180" y="13" text-anchor="middle" class="svg-kicker-accent"
+            >in memory</text
+          >
+          <rect
+            x="65"
+            y="21"
+            width="230"
+            height="30"
+            rx="5"
+            class="worker-lane"></rect>
+
+          <g>
+            <rect
+              x="72"
+              y="26"
+              width="62"
+              height="20"
+              rx="4"
+              class="worker-pill"></rect>
+            <text
+              x="103"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-accent">req 1</text
+            >
+          </g>
+
+          <path d="M138 36H145M143 33.5L145.5 36L143 38.5" class="flow-chevron"
           ></path>
+
+          <g>
+            <rect
+              x="149"
+              y="26"
+              width="62"
+              height="20"
+              rx="4"
+              class="worker-pill"></rect>
+            <text
+              x="180"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-accent">req 2</text
+            >
+          </g>
+
+          <path d="M215 36H222M220 33.5L222.5 36L220 38.5" class="flow-chevron"
+          ></path>
+
+          <g>
+            <rect
+              x="226"
+              y="26"
+              width="62"
+              height="20"
+              rx="4"
+              class="worker-pill"></rect>
+            <text
+              x="257"
+              y="36"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="svg-label-accent">req 3</text
+            >
+          </g>
         </svg>
-      </span>
-      <div class="mode-title-group">
-        <h2 class="mode-title">Worker mode</h2>
-        <span class="mode-badge mode-badge--accent">Laravel Octane</span>
       </div>
-    </div>
 
-    <p class="mode-desc">
-      Keeps your Laravel application booted in memory between requests for
-      maximum throughput, with automatic file watching enabled in development.
-    </p>
+      <div class="mode-body">
+        <span class="mode-kicker mode-kicker--accent">Laravel Octane</span>
+        <h2 class="mode-title">Worker mode</h2>
+        <p class="mode-desc">
+          Keeps your Laravel application booted in memory between requests for
+          maximum throughput, with automatic file watching enabled in
+          development.
+        </p>
 
-      <div class="mode-footer">
-        <code class="mode-env">FRANKENPHP_MODE=worker</code>
-        <a href="/guides/laravel-octane/" class="mode-link">
-          Octane setup
-          <span aria-hidden="true">→</span>
-        </a>
+        <div class="mode-footer">
+          <code class="mode-env"
+            ><span class="env-key">FRANKENPHP_MODE=</span><span
+              class="env-val env-val--accent">worker</span
+            ></code
+          >
+          <a href="/guides/laravel-octane/" class="mode-link">
+            Octane setup
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </article>
   </div>
@@ -92,18 +259,233 @@
 
 <style>
   .modes-section {
-    margin-block: 0.25rem 1.45rem;
+    margin-block: 0.25rem 1.65rem;
   }
 
   .modes-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.9rem;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .modes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.625rem;
+    background: var(--sl-color-bg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  :global([data-theme="light"]) .mode-card {
+    box-shadow:
+      0 1px 2px rgba(16, 20, 24, 0.04),
+      0 6px 16px -8px rgba(16, 20, 24, 0.07);
+  }
+
+  .mode-diagram {
+    padding: 0.75rem 0.9rem 0.6rem;
+    background: var(--sl-color-bg-sidebar);
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .mode-diagram--worker {
+    background: color-mix(
+      in srgb,
+      var(--sl-color-accent) 4.5%,
+      var(--sl-color-bg-sidebar)
+    );
+  }
+
+  .lifecycle-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--__sl-font-mono);
+  }
+
+  .box-shell {
+    fill: var(--sl-color-bg);
+    stroke: color-mix(
+      in srgb,
+      var(--sl-color-gray-4) 32%,
+      var(--sl-color-hairline)
+    );
+    stroke-width: 1;
+  }
+
+  .box-boot,
+  .box-boot-once {
+    fill: var(--sl-color-bg-inline-code);
+  }
+
+  .box-divider {
+    stroke: var(--sl-color-hairline-light);
+    stroke-width: 1;
+  }
+
+  .iso-wall {
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1;
+    stroke-dasharray: 2.5 3;
+    opacity: 0.6;
+  }
+
+  .svg-label-boot {
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--sl-color-gray-2);
+  }
+
+  .svg-label-req {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--sl-color-gray-1);
+  }
+
+  .svg-kicker-muted {
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--sl-color-gray-3);
+  }
+
+  .svg-kicker-accent {
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--sl-color-accent-high);
+  }
+
+  .worker-arrow {
+    stroke: var(--sl-color-accent);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.75;
+  }
+
+  .worker-lane {
+    fill: var(--sl-color-accent-low);
+    stroke: color-mix(in srgb, var(--sl-color-accent) 38%, transparent);
+    stroke-width: 1;
+  }
+
+  .worker-pill {
+    fill: var(--sl-color-bg);
+    stroke: color-mix(in srgb, var(--sl-color-accent) 34%, transparent);
+    stroke-width: 1;
+  }
+
+  .svg-label-accent {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--sl-color-accent-high);
+  }
+
+  .flow-chevron {
+    stroke: var(--sl-color-accent);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.6;
+  }
+
+  .mode-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.05rem 1.15rem 1.1rem;
+  }
+
+  .mode-kicker {
+    font-family: var(--__sl-font);
+    font-size: 0.78rem;
+    font-weight: 550;
+    color: var(--sl-color-gray-3);
+  }
+
+  .mode-kicker--accent {
+    color: var(--sl-color-accent-high);
+  }
+
+  .mode-title {
+    margin: 0.2rem 0 0;
+    font-size: 1.04rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .mode-desc {
+    margin: 0.55rem 0 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.62;
+    color: var(--sl-color-text);
+    flex: 1;
+  }
+
+  .mode-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    padding-top: 0.82rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .mode-env {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .env-key {
+    color: var(--sl-color-gray-3);
+  }
+
+  .env-val {
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+
+  .env-val--accent {
+    color: var(--sl-color-accent-high);
+  }
+
+  .mode-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 560;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.14s ease;
+  }
+
+  .mode-link span {
+    transition: transform 0.14s ease;
+  }
+
+  .mode-link:hover {
+    color: var(--sl-color-accent);
+  }
+
+  .mode-link:hover span {
+    transform: translateX(2px);
   }
 
   .modes-compare {
-    margin: 0.7rem 0 0;
-    font-size: 0.84rem;
+    margin: 0.8rem 0 0;
+    font-size: 0.85rem;
     line-height: 1.5;
     color: var(--sl-color-gray-3);
   }
@@ -127,156 +509,6 @@
   }
 
   .modes-compare a:hover span {
-    transform: translateX(2px);
-  }
-
-  @media (min-width: 40rem) {
-    .modes-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .mode-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.2rem 1.25rem 1.1rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.65rem;
-    background: var(--sl-color-bg);
-    transition:
-      border-color 0.16s ease,
-      background-color 0.16s ease;
-  }
-
-  .mode-card:hover {
-    border-color: var(--sl-color-gray-4);
-  }
-
-  .mode-card--worker:hover {
-    border-color: color-mix(
-      in srgb,
-      var(--sl-color-accent) 55%,
-      var(--sl-color-hairline)
-    );
-  }
-
-  .mode-header {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-  }
-
-  .mode-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.475rem;
-    background: var(--sl-color-bg-sidebar);
-    color: var(--sl-color-gray-2);
-    flex-shrink: 0;
-  }
-
-  .mode-icon--accent {
-    border-color: color-mix(
-      in srgb,
-      var(--sl-color-accent) 30%,
-      transparent
-    );
-    background: var(--sl-color-accent-low);
-    color: var(--sl-color-accent-high);
-  }
-
-  .mode-title-group {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .mode-title {
-    margin: 0;
-    font-size: 0.985rem;
-    font-weight: 630;
-    letter-spacing: -0.015em;
-    color: var(--sl-color-white);
-  }
-
-  .mode-badge {
-    padding: 0.14rem 0.48rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 999px;
-    background: var(--sl-color-bg-sidebar);
-    font-size: 0.7rem;
-    font-weight: 550;
-    color: var(--sl-color-gray-3);
-    white-space: nowrap;
-  }
-
-  .mode-badge--accent {
-    border-color: color-mix(
-      in srgb,
-      var(--sl-color-accent) 28%,
-      transparent
-    );
-    background: var(--sl-color-accent-low);
-    color: var(--sl-color-accent-high);
-  }
-
-  .mode-desc {
-    margin: 0.75rem 0 1.05rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--sl-color-text);
-    flex: 1;
-  }
-
-  .mode-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--sl-color-hairline-light);
-  }
-
-  .mode-env {
-    font-family: var(--__sl-font-mono);
-    font-size: 0.725rem;
-    font-weight: 450;
-    padding: 0.14rem 0.4rem;
-    border-radius: 0.3rem;
-    background: var(--sl-color-bg-inline-code);
-    border: 1px solid var(--sl-color-hairline-light);
-    color: var(--sl-color-gray-2);
-  }
-
-  .mode-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
-    color: var(--sl-color-accent-high);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.14s ease;
-  }
-
-  .mode-link span {
-    transition: transform 0.14s ease;
-  }
-
-  .mode-link:hover {
-    color: var(--sl-color-accent);
-  }
-
-  .mode-link:hover span {
     transform: translateX(2px);
   }
 </style>
