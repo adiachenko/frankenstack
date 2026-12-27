@@ -15,17 +15,17 @@ Frankenstack gives you a single, Laravel-ready <span style="color: #2496ED; font
 "Batteries included" with sensible defaults, configurable via environment variables.
 
 :::caution[Docker Experience Required]
-Frankenstack is designed to provide a robust PHP image for people familiar with Docker. It does NOT cover Docker Compose basics or the installation and management of services like MySQL, Redis, and others—these are outside the project's scope. If you're new to Docker, start with <a href="https://laravel.com/docs/sail" target="_blank">Laravel Sail</a> first.
+Frankenstack is designed to provide a robust PHP image for people familiar with Docker. It does NOT cover Docker Compose basics or the installation and management of services like MySQL, Redis, and others—these are outside the project's scope. If you're new to Docker, consider starting with <a href="https://laravel.com/docs/sail" target="_blank">Laravel Sail</a> first.
 :::
 
 ## Included Tools
 
-- **SQLite 3**: Available for local database development and testing
+- **SQLite**: Available for local database development and testing
 - **MySQL 9.7 Client**: For some artisan commands like `db` and `schema:dump` (any MySQL Server ≥ 8.0)
 - **PostgreSQL 19 Client**: For some artisan commands like `db` and `schema:dump` (any Postgres ≥ 10)
 - **SSH Client**: For some SSH-based Git operations in Composer/NPM (if you can't use tokens)
-- **Composer 2**: Pre-installed for PHP dependency management
-- **Node.js, NPM, pnpm**: Two latest LTS versions (24 and 26) are included, with runtime switching via the `NODE_VERSION` environment variable.
+- **Composer**: Pre-installed for PHP dependency management
+- **Node.js** (with pnpm): Two latest LTS versions (24 and 26), switchable at runtime via `NODE_VERSION`
 
 ## Included PHP Extensions
 

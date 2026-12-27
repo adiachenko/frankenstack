@@ -10,7 +10,7 @@ Minimal Docker image built on FrankenPHP for running Laravel apps mounted at `/o
 - Unified `REQUEST_TIMEOUT` controlling both PHP execution time and Caddy timeouts
 - `PHP_ENV` mode (`production`/`development`) with sensible defaults for each
 
-**Bundled tools:** Composer 2, Git, SQLite 3, MySQL 9.7 client, PostgreSQL 19 client, Node.js 24/26 LTS (runtime-switchable)
+**Bundled tools:** Composer, Git, SQLite, MySQL 9.7 client, PostgreSQL 19 client, Node.js 24/26 LTS (runtime-switchable)
 
 ## Repo Map
 
