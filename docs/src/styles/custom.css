@@ -19,7 +19,7 @@
   --sl-nav-pad-x: 1.25rem;
   --sl-sidebar-width: 17.5rem;
   --sl-sidebar-pad-x: 1rem;
-  --sl-content-width: 46rem;
+  --sl-content-width: 50rem;
   --sl-content-gap-y: 1.15rem;
 
   /* Type scale */
@@ -622,6 +622,15 @@ site-search button[data-close-modal]:hover {
 @media (min-width: 72rem) {
   .right-sidebar {
     border-inline-start: 0;
+    width: calc((100vw - var(--sl-content-width)) / 2);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: min(
+      100%,
+      calc(var(--sl-sidebar-width) - 2 * var(--sl-sidebar-pad-x))
+    );
   }
 }
 
