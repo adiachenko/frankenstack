@@ -1,0 +1,282 @@
+---
+---
+
+<div class="modes-section not-content">
+  <div class="modes-grid">
+    <article class="mode-card">
+    <div class="mode-header">
+      <span class="mode-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
+          ></path>
+          <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
+          <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+        </svg>
+      </span>
+      <div class="mode-title-group">
+        <h2 class="mode-title">Classic mode</h2>
+        <span class="mode-badge">Default</span>
+      </div>
+    </div>
+
+    <p class="mode-desc">
+      FPM-style request isolation. PHP boots fresh for each request with no
+      shared memory between them, preserving standard package compatibility.
+    </p>
+
+      <div class="mode-footer">
+        <code class="mode-env">FRANKENPHP_MODE=classic</code>
+        <a href="/guides/laravel-quick-start/" class="mode-link">
+          Quick start
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+  </article>
+
+  <article class="mode-card mode-card--worker">
+    <div class="mode-header">
+      <span class="mode-icon mode-icon--accent" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+          ></path>
+        </svg>
+      </span>
+      <div class="mode-title-group">
+        <h2 class="mode-title">Worker mode</h2>
+        <span class="mode-badge mode-badge--accent">Laravel Octane</span>
+      </div>
+    </div>
+
+    <p class="mode-desc">
+      Keeps your Laravel application booted in memory between requests for
+      maximum throughput, with automatic file watching enabled in development.
+    </p>
+
+      <div class="mode-footer">
+        <code class="mode-env">FRANKENPHP_MODE=worker</code>
+        <a href="/guides/laravel-octane/" class="mode-link">
+          Octane setup
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <p class="modes-compare">
+    Not sure which to choose?{" "}
+    <a href="/concepts/classic-vs-worker/">
+      Compare Classic vs Worker mode <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</div>
+
+<style>
+  .modes-section {
+    margin-block: 0.25rem 1.45rem;
+  }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .modes-compare {
+    margin: 0.7rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .modes-compare a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--sl-color-accent-high);
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 0.14s ease;
+  }
+
+  .modes-compare a span {
+    transition: transform 0.14s ease;
+  }
+
+  .modes-compare a:hover {
+    color: var(--sl-color-accent);
+  }
+
+  .modes-compare a:hover span {
+    transform: translateX(2px);
+  }
+
+  @media (min-width: 40rem) {
+    .modes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1.25rem 1.1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.65rem;
+    background: var(--sl-color-bg);
+    transition:
+      border-color 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  .mode-card:hover {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .mode-card--worker:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--sl-color-accent) 55%,
+      var(--sl-color-hairline)
+    );
+  }
+
+  .mode-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .mode-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.475rem;
+    background: var(--sl-color-bg-sidebar);
+    color: var(--sl-color-gray-2);
+    flex-shrink: 0;
+  }
+
+  .mode-icon--accent {
+    border-color: color-mix(
+      in srgb,
+      var(--sl-color-accent) 30%,
+      transparent
+    );
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .mode-title-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mode-title {
+    margin: 0;
+    font-size: 0.985rem;
+    font-weight: 630;
+    letter-spacing: -0.015em;
+    color: var(--sl-color-white);
+  }
+
+  .mode-badge {
+    padding: 0.14rem 0.48rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 999px;
+    background: var(--sl-color-bg-sidebar);
+    font-size: 0.7rem;
+    font-weight: 550;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .mode-badge--accent {
+    border-color: color-mix(
+      in srgb,
+      var(--sl-color-accent) 28%,
+      transparent
+    );
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .mode-desc {
+    margin: 0.75rem 0 1.05rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--sl-color-text);
+    flex: 1;
+  }
+
+  .mode-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .mode-env {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.725rem;
+    font-weight: 450;
+    padding: 0.14rem 0.4rem;
+    border-radius: 0.3rem;
+    background: var(--sl-color-bg-inline-code);
+    border: 1px solid var(--sl-color-hairline-light);
+    color: var(--sl-color-gray-2);
+  }
+
+  .mode-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.14s ease;
+  }
+
+  .mode-link span {
+    transition: transform 0.14s ease;
+  }
+
+  .mode-link:hover {
+    color: var(--sl-color-accent);
+  }
+
+  .mode-link:hover span {
+    transform: translateX(2px);
+  }
+</style>

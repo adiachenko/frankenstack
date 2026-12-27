@@ -1,0 +1,261 @@
+---
+const image = "ghcr.io/adiachenko/frankenstack";
+---
+
+<div class="intro-opening not-content">
+  <p class="intro-lead">
+    Running Laravel on{" "}
+    <a
+      href="https://frankenphp.dev/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      FrankenPHP
+    </a>{" "}
+    is fast, but the setup can get fiddly.
+  </p>
+  <p class="intro-lead">
+    Frankenstack gives you a single &ldquo;batteries included&rdquo; Docker
+    image with sensible defaults (configurable via environment variables) that
+    supports both classic and worker runtime modes.
+  </p>
+
+  <div class="image-strip">
+    <div class="image-ref">
+      <span class="image-label">Image</span>
+      <code class="image-name">{image}</code>
+      <button
+        type="button"
+        class="image-copy"
+        data-copy={image}
+        aria-label="Copy image reference"
+        title="Copy image reference"
+        data-pagefind-ignore
+      >
+        <svg
+          class="icon-copy"
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+          ></path>
+        </svg>
+        <svg
+          class="icon-check"
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="image-meta">
+      <span class="meta-active">
+        <span class="meta-prefix">Current</span>
+        <a
+          href="/reference/version-support/"
+          class="meta-link"
+          title="Actively supported PHP releases (older tags remain frozen)"
+        >
+          PHP 8.4 &amp; 8.5
+        </a>
+      </span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>amd64 / arm64</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .intro-opening {
+    margin-block: 0 1.45rem;
+  }
+
+  .intro-lead {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.68;
+    color: var(--sl-color-gray-1);
+    letter-spacing: -0.008em;
+  }
+
+  .intro-lead + .intro-lead {
+    margin-top: 0.75rem;
+  }
+
+  .intro-lead a {
+    color: var(--sl-color-accent-high);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--sl-color-accent) 42%,
+      transparent
+    );
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition:
+      color 0.14s ease,
+      text-decoration-color 0.14s ease;
+  }
+
+  .intro-lead a:hover {
+    color: var(--sl-color-accent);
+    text-decoration-color: var(--sl-color-accent);
+  }
+
+  .image-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin-top: 1.15rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-sidebar);
+  }
+
+  .image-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .image-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-gray-4);
+    flex-shrink: 0;
+  }
+
+  .image-name {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--sl-color-white);
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .image-name::-webkit-scrollbar {
+    display: none;
+  }
+
+  .image-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      color 0.14s ease,
+      background-color 0.14s ease,
+      border-color 0.14s ease;
+  }
+
+  .image-copy:hover {
+    color: var(--sl-color-white);
+    background: var(--fs-surface-hover);
+    border-color: var(--sl-color-hairline);
+  }
+
+  .image-copy .icon-check {
+    display: none;
+    color: var(--sl-color-accent-high);
+  }
+
+  .image-copy[data-copied="true"] .icon-copy {
+    display: none;
+  }
+
+  .image-copy[data-copied="true"] .icon-check {
+    display: block;
+  }
+
+  .image-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .meta-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .meta-prefix {
+    color: var(--sl-color-gray-4);
+  }
+
+  .meta-sep {
+    color: var(--sl-color-gray-4);
+  }
+
+  .meta-link {
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+  }
+
+  .meta-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>(".intro-opening .image-copy")
+    .forEach((button) => {
+      let timer: number | undefined;
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy;
+        if (!value) return;
+        try {
+          await navigator.clipboard.writeText(value);
+          button.dataset.copied = "true";
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            delete button.dataset.copied;
+          }, 1800);
+        } catch {
+          // Clipboard API unavailable
+        }
+      });
+    });
+</script>

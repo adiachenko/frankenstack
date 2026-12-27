@@ -1,0 +1,300 @@
+---
+const alwaysOn = [
+  "bcmath",
+  "exif",
+  "gmp",
+  "igbinary",
+  "lz4",
+  "opcache",
+  "pcntl",
+  "pdo_mysql",
+  "pdo_pgsql",
+  "redis",
+  "zip",
+];
+
+const optIn = [
+  "bz2",
+  "ffi",
+  "ftp",
+  "gd",
+  "imagick",
+  "intl",
+  "ldap",
+  "memcached",
+  "mongodb",
+  "sockets",
+  "uv",
+  "xdebug",
+];
+
+const core = [
+  "core",
+  "ctype",
+  "curl",
+  "date",
+  "dom",
+  "fileinfo",
+  "filter",
+  "hash",
+  "iconv",
+  "json",
+  "libxml",
+  "mbstring",
+  "mysqlnd",
+  "openssl",
+  "pcre",
+  "pdo",
+  "pdo_sqlite",
+  "phar",
+  "posix",
+  "random",
+  "readline",
+  "reflection",
+  "session",
+  "simplexml",
+  "sodium",
+  "spl",
+  "sqlite3",
+  "standard",
+  "tokenizer",
+  "xml",
+  "xmlreader",
+  "xmlwriter",
+  "zlib",
+];
+---
+
+<div class="ext-matrix not-content">
+  <section class="ext-band">
+    <div class="ext-band-head">
+      <div class="ext-band-title">
+        <span class="ext-dot ext-dot--active" aria-hidden="true"></span>
+        <span>Enabled by default</span>
+        <span class="ext-count">{alwaysOn.length}</span>
+      </div>
+      <span class="ext-meta">Always loaded</span>
+    </div>
+    <ul class="ext-chips">
+      {
+        alwaysOn.map((ext) => (
+          <li>
+            <code class="ext-chip ext-chip--active">{ext}</code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="ext-band">
+    <div class="ext-band-head">
+      <div class="ext-band-title">
+        <span class="ext-dot ext-dot--optin" aria-hidden="true"></span>
+        <span>Opt-in extensions</span>
+        <span class="ext-count">{optIn.length}</span>
+      </div>
+      <a
+        href="/reference/exposed-settings/#opt-in-php-extensions"
+        class="ext-link"
+      >
+        Configure via env
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="ext-note">Disabled by default to keep memory usage lean.</p>
+    <ul class="ext-chips">
+      {
+        optIn.map((ext) => (
+          <li>
+            <code
+              class="ext-chip ext-chip--optin"
+              title={`Enable with PHP_EXT_${ext.toUpperCase()}=on`}
+            >
+              {ext}
+            </code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="ext-band ext-band--core">
+    <div class="ext-band-head">
+      <div class="ext-band-title">
+        <span class="ext-dot ext-dot--core" aria-hidden="true"></span>
+        <span>PHP core &amp; built-in</span>
+        <span class="ext-count">{core.length}</span>
+      </div>
+      <span class="ext-meta">Standard modules</span>
+    </div>
+    <ul class="ext-chips ext-chips--compact">
+      {
+        core.map((ext) => (
+          <li>
+            <code class="ext-chip ext-chip--core">{ext}</code>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<style>
+  .ext-matrix {
+    display: flex;
+    flex-direction: column;
+    margin-block: 1.15rem 1.75rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background: var(--sl-color-bg);
+  }
+
+  .ext-band {
+    padding: 1.1rem 1.2rem 1.15rem;
+  }
+
+  .ext-band + .ext-band {
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .ext-band--core {
+    background: var(--sl-color-bg-sidebar);
+  }
+
+  .ext-band-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .ext-band-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .ext-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .ext-dot--active {
+    background: var(--sl-color-accent);
+  }
+
+  .ext-dot--optin {
+    border: 1.5px solid var(--sl-color-gray-3);
+    background: transparent;
+  }
+
+  .ext-dot--core {
+    background: var(--sl-color-gray-4);
+  }
+
+  .ext-count {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-3);
+  }
+
+  .ext-meta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-4);
+  }
+
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.785rem;
+    font-weight: 550;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+    transition: color 0.14s ease;
+  }
+
+  .ext-link span {
+    transition: transform 0.14s ease;
+  }
+
+  .ext-link:hover {
+    color: var(--sl-color-accent);
+  }
+
+  .ext-link:hover span {
+    transform: translateX(2px);
+  }
+
+  .ext-note {
+    margin: 0.45rem 0 0;
+    font-size: 0.825rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-3);
+  }
+
+  .ext-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+  }
+
+  .ext-chips--compact {
+    gap: 0.34rem;
+  }
+
+  .ext-chip {
+    display: inline-block;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.775rem;
+    line-height: 1.35;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+  }
+
+  .ext-chip--active {
+    background: var(--sl-color-accent-low);
+    border: 1px solid
+      color-mix(in srgb, var(--sl-color-accent) 26%, transparent);
+    color: var(--sl-color-accent-high);
+    font-weight: 500;
+  }
+
+  .ext-chip--optin {
+    background: var(--sl-color-bg-sidebar);
+    border: 1px dashed var(--sl-color-hairline);
+    color: var(--sl-color-gray-2);
+    cursor: default;
+    transition:
+      border-color 0.14s ease,
+      color 0.14s ease;
+  }
+
+  .ext-chip--optin:hover {
+    border-color: var(--sl-color-gray-4);
+    color: var(--sl-color-white);
+  }
+
+  .ext-chip--core {
+    font-size: 0.74rem;
+    padding: 0.16rem 0.42rem;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    color: var(--sl-color-gray-3);
+  }
+</style>
