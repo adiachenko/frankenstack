@@ -65,73 +65,83 @@ const core = [
 ];
 ---
 
-<div class="ext-matrix not-content">
-  <section class="ext-band">
-    <div class="ext-band-head">
-      <div class="ext-band-title">
-        <span class="ext-dot ext-dot--active" aria-hidden="true"></span>
-        <span>Enabled by default</span>
+<div class="ext-index not-content">
+  <section class="ext-tier">
+    <div class="ext-head">
+      <h3 class="ext-title">
+        Enabled by default
         <span class="ext-count">{alwaysOn.length}</span>
-      </div>
-      <span class="ext-meta">Always loaded</span>
+      </h3>
     </div>
-    <ul class="ext-chips">
+    <ul class="ext-grid">
       {
         alwaysOn.map((ext) => (
-          <li>
-            <code class="ext-chip ext-chip--active">{ext}</code>
+          <li class="ext-item ext-item--active">
+            <span class="ext-bar" aria-hidden="true" />
+            <code>{ext}</code>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="ext-band">
-    <div class="ext-band-head">
-      <div class="ext-band-title">
-        <span class="ext-dot ext-dot--optin" aria-hidden="true"></span>
-        <span>Opt-in extensions</span>
+  <section class="ext-tier">
+    <div class="ext-head">
+      <h3 class="ext-title">
+        Opt-in extensions
         <span class="ext-count">{optIn.length}</span>
+      </h3>
+      <div class="ext-actions">
+        <span class="ext-toast" role="status" aria-live="polite"></span>
+        <a
+          href="/reference/exposed-settings/#opt-in-php-extensions"
+          class="ext-link"
+        >
+          Configure via env
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <a
-        href="/reference/exposed-settings/#opt-in-php-extensions"
-        class="ext-link"
-      >
-        Configure via env
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
     <p class="ext-note">Disabled by default to keep memory usage lean.</p>
-    <ul class="ext-chips">
+    <ul class="ext-grid">
       {
-        optIn.map((ext) => (
-          <li>
-            <code
-              class="ext-chip ext-chip--optin"
-              title={`Enable with PHP_EXT_${ext.toUpperCase()}=on`}
-            >
-              {ext}
-            </code>
-          </li>
-        ))
+        optIn.map((ext) => {
+          const envEntry = `PHP_EXT_${ext.toUpperCase()}: on`;
+          return (
+            <li>
+              <button
+                type="button"
+                class="ext-optin-btn"
+                data-copy={envEntry}
+                title={`Copy ${envEntry}`}
+              >
+                <span class="ext-plus" aria-hidden="true">
+                  +
+                </span>
+                <span class="ext-check" aria-hidden="true">
+                  ✓
+                </span>
+                <code>{ext}</code>
+              </button>
+            </li>
+          );
+        })
       }
     </ul>
   </section>
 
-  <section class="ext-band ext-band--core">
-    <div class="ext-band-head">
-      <div class="ext-band-title">
-        <span class="ext-dot ext-dot--core" aria-hidden="true"></span>
-        <span>PHP core &amp; built-in</span>
+  <section class="ext-tier ext-tier--core">
+    <div class="ext-head">
+      <h3 class="ext-title ext-title--muted">
+        PHP core &amp; built-in
         <span class="ext-count">{core.length}</span>
-      </div>
-      <span class="ext-meta">Standard modules</span>
+      </h3>
     </div>
-    <ul class="ext-chips ext-chips--compact">
+    <ul class="ext-roster">
       {
         core.map((ext) => (
           <li>
-            <code class="ext-chip ext-chip--core">{ext}</code>
+            <code>{ext}</code>
           </li>
         ))
       }
@@ -140,86 +150,80 @@ const core = [
 </div>
 
 <style>
-  .ext-matrix {
+  .ext-index {
     display: flex;
     flex-direction: column;
-    margin-block: 1.15rem 1.75rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.65rem;
-    overflow: hidden;
-    background: var(--sl-color-bg);
+    margin-block: 1.25rem 2rem;
   }
 
-  .ext-band {
-    padding: 1.1rem 1.2rem 1.15rem;
-  }
-
-  .ext-band + .ext-band {
+  .ext-tier {
+    padding-block: 1.15rem;
     border-top: 1px solid var(--sl-color-hairline-light);
   }
 
-  .ext-band--core {
-    background: var(--sl-color-bg-sidebar);
+  .ext-tier:first-child {
+    padding-top: 0.25rem;
+    border-top: 0;
   }
 
-  .ext-band-head {
+  .ext-tier--core {
+    padding-bottom: 0.25rem;
+  }
+
+  .ext-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
   }
 
-  .ext-band-title {
+  .ext-title {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 620;
+    letter-spacing: -0.01em;
     color: var(--sl-color-white);
   }
 
-  .ext-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  .ext-dot--active {
-    background: var(--sl-color-accent);
-  }
-
-  .ext-dot--optin {
-    border: 1.5px solid var(--sl-color-gray-3);
-    background: transparent;
-  }
-
-  .ext-dot--core {
-    background: var(--sl-color-gray-4);
+  .ext-title--muted {
+    color: var(--sl-color-gray-2);
   }
 
   .ext-count {
     font-family: var(--__sl-font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 0.05rem 0.4rem;
-    border-radius: 999px;
-    background: var(--sl-color-bg-inline-code);
+    font-size: 0.74rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
     color: var(--sl-color-gray-3);
   }
 
-  .ext-meta {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--sl-color-gray-4);
+  .ext-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .ext-toast {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--sl-color-accent-high);
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  .ext-toast[data-visible="true"] {
+    opacity: 1;
   }
 
   .ext-link {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.785rem;
+    font-size: 0.8rem;
     font-weight: 550;
     color: var(--sl-color-accent-high);
     text-decoration: none;
@@ -239,62 +243,162 @@ const core = [
   }
 
   .ext-note {
-    margin: 0.45rem 0 0;
-    font-size: 0.825rem;
+    margin: 0.35rem 0 0;
+    font-size: 0.845rem;
     line-height: 1.55;
     color: var(--sl-color-gray-3);
   }
 
-  .ext-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.42rem;
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem 0.75rem;
     list-style: none;
-    margin: 0.8rem 0 0;
+    margin: 0.85rem 0 0;
     padding: 0;
   }
 
-  .ext-chips--compact {
-    gap: 0.34rem;
+  @media (min-width: 34rem) {
+    .ext-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
-  .ext-chip {
-    display: inline-block;
+  @media (min-width: 46rem) {
+    .ext-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .ext-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.45rem;
     font-family: var(--__sl-font-mono);
-    font-size: 0.775rem;
-    line-height: 1.35;
-    padding: 0.2rem 0.5rem;
-    border-radius: 0.35rem;
+    font-size: 0.81rem;
+    color: var(--sl-color-gray-1);
   }
 
-  .ext-chip--active {
-    background: var(--sl-color-accent-low);
-    border: 1px solid
-      color-mix(in srgb, var(--sl-color-accent) 26%, transparent);
+  .ext-bar {
+    width: 2px;
+    height: 0.85rem;
+    border-radius: 1px;
+    background: var(--sl-color-accent);
+    flex-shrink: 0;
+  }
+
+  .ext-optin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    width: 100%;
+    padding: 0.32rem 0.45rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.81rem;
+    color: var(--sl-color-gray-2);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.14s ease,
+      color 0.14s ease;
+  }
+
+  .ext-optin-btn:hover {
+    background: var(--fs-surface-hover);
+    color: var(--sl-color-white);
+  }
+
+  .ext-plus {
+    color: var(--sl-color-gray-3);
+    font-weight: 500;
+    transition: color 0.14s ease;
+  }
+
+  .ext-optin-btn:hover .ext-plus {
+    color: var(--sl-color-accent-high);
+  }
+
+  .ext-check {
+    display: none;
     color: var(--sl-color-accent-high);
     font-weight: 500;
   }
 
-  .ext-chip--optin {
-    background: var(--sl-color-bg-sidebar);
-    border: 1px dashed var(--sl-color-hairline);
-    color: var(--sl-color-gray-2);
-    cursor: default;
-    transition:
-      border-color 0.14s ease,
-      color 0.14s ease;
+  .ext-optin-btn[data-copied="true"] {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
   }
 
-  .ext-chip--optin:hover {
-    border-color: var(--sl-color-gray-4);
-    color: var(--sl-color-white);
+  .ext-optin-btn[data-copied="true"] .ext-plus {
+    display: none;
   }
 
-  .ext-chip--core {
-    font-size: 0.74rem;
-    padding: 0.16rem 0.42rem;
-    background: var(--sl-color-bg);
-    border: 1px solid var(--sl-color-hairline-light);
+  .ext-optin-btn[data-copied="true"] .ext-check {
+    display: inline;
+  }
+
+  .ext-roster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.95rem;
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.785rem;
+    line-height: 1.7;
     color: var(--sl-color-gray-3);
   }
+
+  .ext-roster code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    white-space: nowrap;
+  }
 </style>
+
+<script>
+  const index = document.querySelector(".ext-index");
+  if (index) {
+    const toast = index.querySelector<HTMLElement>(".ext-toast");
+    let toastTimer: number | undefined;
+    let activeBtn: HTMLButtonElement | undefined;
+
+    index
+      .querySelectorAll<HTMLButtonElement>(".ext-optin-btn")
+      .forEach((button) => {
+        button.addEventListener("click", async () => {
+          const value = button.dataset.copy;
+          if (!value) return;
+          try {
+            await navigator.clipboard.writeText(value);
+            if (activeBtn && activeBtn !== button) {
+              delete activeBtn.dataset.copied;
+            }
+            activeBtn = button;
+            button.dataset.copied = "true";
+
+            if (toast) {
+              toast.textContent = `Copied ${value}`;
+              toast.dataset.visible = "true";
+            }
+
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => {
+              delete button.dataset.copied;
+              if (toast) {
+                delete toast.dataset.visible;
+              }
+            }, 1800);
+          } catch {
+            // Clipboard API unavailable
+          }
+        });
+      });
+  }
+</script>
