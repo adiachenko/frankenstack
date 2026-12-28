@@ -35,13 +35,13 @@ npm run preview  # serve the production build locally
 
 `npm run preview` serves `docs/dist`, so run `npm run build` first. The `docs/dist` directory is generated output and is not committed.
 
-Production SEO metadata and the root redirect are configured in `astro.config.mjs`; keep the `site` URL aligned with the published docs origin so Astro can generate the sitemap correctly.
+Production SEO metadata is configured in `astro.config.mjs`; keep the `site` URL aligned with the published docs origin so Astro can generate the sitemap correctly.
 
 ## Content Structure
 
 Primary content lives in `src/content/docs/`:
 
-- `guides/` for introduction and walkthroughs
+- `guides/` for introduction (`introduction.mdx`, served at `/` via `slug: index`) and walkthroughs
 - `concepts/` for architecture, behavior, and tradeoffs
 - `reference/` for settings, useful commands, and version policy
 

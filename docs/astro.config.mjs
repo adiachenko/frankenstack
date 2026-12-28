@@ -5,9 +5,6 @@ import starlight from "@astrojs/starlight";
 // https://astro.build/config
 export default defineConfig({
   site: "https://frankenstack.vercel.app",
-  redirects: {
-    "/": "/guides/introduction/",
-  },
   integrations: [
     starlight({
       title: "Frankenstack",
